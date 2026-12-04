@@ -1,0 +1,13 @@
+/* Scoped defaults: adapt tokens to each client's existing site. */
+.business-hub-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:48rem;position:relative;}
+.business-hub-form label,.business-hub-form .hub-custom-fields {display:grid;gap:.4rem;min-width:0;}
+.business-hub-form input,.business-hub-form textarea,.business-hub-form select,.business-hub-form button {font:inherit;box-sizing:border-box;max-width:100%;min-width:0;min-height:44px;padding:.65rem .8rem;border:1px solid currentColor;border-radius:.5rem;color:inherit;background:transparent;}
+.business-hub-form select {padding-right:2rem;}
+.business-hub-form textarea {min-height:7rem;resize:vertical;}
+.business-hub-form p,.business-hub-form .hub-custom-fields,.business-hub-form label:has(textarea) {grid-column:1/-1;}
+.business-hub-form button {cursor:pointer;justify-self:start;}
+.business-hub-form button:disabled {opacity:.6;cursor:wait;}
+.business-hub-form :focus-visible {outline:2px solid currentColor;outline-offset:3px;}
+.business-hub-form input[type=checkbox] {min-height:24px;justify-self:start;}
+.business-hub-form .hub-honeypot {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none;}
+@media(max-width:480px){.business-hub-form{grid-template-columns:minmax(0,1fr);gap:.8rem;}}

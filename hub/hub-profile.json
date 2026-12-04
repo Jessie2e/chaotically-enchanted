@@ -1,0 +1,49 @@
+{
+  "businessName": "Chaotically Enchanted",
+  "modules": {
+    "events": true,
+    "inquiries": true,
+    "testimonials": true,
+    "reservations": false
+  },
+  "forms": [
+    {
+      "id": "custom-design",
+      "label": "Custom design request",
+      "fields": [
+        {
+          "key": "idea",
+          "label": "What would you like designed?",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 1500
+        },
+        {
+          "key": "timeframe",
+          "label": "Preferred timeframe (optional)",
+          "type": "text",
+          "maxLength": 200
+        },
+        {
+          "key": "reference",
+          "label": "Reference link (optional)",
+          "type": "url",
+          "maxLength": 500
+        }
+      ]
+    },
+    {
+      "id": "general",
+      "label": "General inquiry",
+      "fields": [
+        {
+          "key": "subject",
+          "label": "Subject",
+          "type": "text",
+          "required": true,
+          "maxLength": 120
+        }
+      ]
+    }
+  ]
+}

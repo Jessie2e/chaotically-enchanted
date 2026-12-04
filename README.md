@@ -1,6 +1,25 @@
-# Chaotically Enchanted — local design concept
+# Chaotically Enchanted — website concept
 
-Open `index.html` in a browser. No install or build is required. Keep `assets`, `styles.css`, and `script.js` alongside it. Category filtering works locally; external store links open the existing Big Cartel homepage. This mockup includes no cart or checkout.
+The established client-review site is `https://chaotically-enchanted.vercel.app/`, deployed from GitHub `main`. Vercel runs `node scripts/build-site.cjs` and serves only `dist/` as static content. The review site retains `noindex, nofollow` until the final Porkbun domain and launch are approved. For an isolated local UI check, run `node scripts/preview-server.cjs` and open `http://127.0.0.1:8765/`; its hub responses are synthetic and send no mail or Google writes.
+
+## Current architecture
+
+- `index.html` retains the approved visual design. Its Current Collection is a six-card, one-row carousel that advances one card every 4.5 seconds, wraps to the start, supports swipe/keyboard/buttons and Pause, and starts paused for reduced-motion users.
+- `shop.html` is the full Shop All showcase with the original 12 cards and filters. Product prices and availability are omitted. Eleven cards link to matching Big Cartel listings; Black Gemstone links to the nail category pending Jazz's exact listing confirmation. This is a curated display until a reviewed Big Cartel product-feed integration replaces the static cards. Big Cartel remains the sole source for product catalog, inventory, orders, checkout, payments and shipping at its current URL.
+- `integrations/chaotically-enchanted.profile.json` is the managed-service toolkit profile: events, inquiries and testimonials on; reservations off. `integrations/2e-hub-generated/` holds the toolkit-generated package. The native Start Here dashboard, event publishing, inquiry queues, email delivery logging, and moderation logic come from that package.
+- `hub/` contains the toolkit's website form adapter and public profile, with only business-specific wording and brand CSS added. `hub-client.mjs` mounts custom/general inquiry and testimonial forms and reads the toolkit's public event/testimonial projections at same-origin `/api/hub`. Without a configured server route, forms stay closed and the site shows its empty states.
+- `api/hub.js` adapts the toolkit's Vercel gateway to the shared `server/proxy.cjs`; `cloudflare/worker.mjs` and `wrangler.jsonc` preserve the earlier Cloudflare option. The public `dist/` build excludes all server code and credentials. `HUB_SCRIPT_URL` and `HUB_SCRIPT_SECRET` belong only in private hosting environment secrets. `data/site-content.json` remains for confirmed public social links/posts, which are outside the toolkit.
+- Porkbun remains the registrar. No DNS, live Big Cartel store, or Embody Yoga project has been changed.
+
+## Managed Business Hub installation
+
+The dedicated private standalone Apps Script project and Google Sheet are installed in 2e Studio's existing Google account. `setupManagedHub` created the native Start Here dashboard, Events, Inquiries, Testimonials, Notifications, and review queues with the owner-run edit trigger. The Sheet is private; no client editor was added. Credentials and client records remain outside this repository. Jazz will use the Sheet only after sharing is separately approved.
+
+Connected Apps Script tests on December 4, 2026 used fictional records and the operator email. The script rejected an invalid secret and invalid inquiry, published a test event, saved both inquiry types, hid a pending testimonial, published it after approval, rejected reservations, and recorded three sent owner notifications. All three messages were found in the operator's Gmail inbox. The dashboard showed the test counts; fictional records and temporary test code were removed. The Sheet returned to zero counts. The latest toolkit tests passed 21/21. The synthetic local browser check also verified Shop All filters, carousel controls, event/testimonial display, and the three form paths.
+
+**Pending gateway:** The Apps Script web app has not been deployed. Automatic approval review rejected an owner-executed deployment with persistent `Anyone` access because it broadens public access despite the secret gate. After explicit approval, deploy the existing project as the operator, connect its `/exec` URL and unique secret through private Vercel environment variables (`HUB_SCRIPT_URL`, `HUB_SCRIPT_SECRET`), then test the website-to-script route. Do not expose either value in browser files or Git. The Vercel review site keeps the forms closed until this route is connected.
+
+Before launch, confirm public business details, exact Big Cartel listing links, social URLs, event copy, notification recipient, and testimonial consent wording. Complete `docs/website-launch-checklist.md` and obtain publication approval. See `integrations/2e-hub-generated/INSTALL.md` for the maintenance and connected acceptance checklist.
 
 ## What changed
 
@@ -28,7 +47,7 @@ Plain HTML/CSS plus a small JavaScript filter is sufficient for five products an
 
 ## Before any future launch
 
-This is local-only, with `noindex, nofollow`. No public deployment, final domain, OG card, or social debugger checks were performed. Complete `docs/website-launch-checklist.md` after the client approves the content and production destination. Confirm all product names, materials, prices, claims, and availability before publication.
+The Vercel address is a `noindex, nofollow` client-review concept; the final Porkbun domain remains unconnected. The branded social card and route metadata are prepared for the review URL. See `docs/launch-notes.md` for observed deployment and debugger results. Complete `docs/website-launch-checklist.md` again before a final-domain launch. Confirm all product names, materials, claims, and availability before publication.
 
 ## November 6, 2026 — storefront refinements
 
