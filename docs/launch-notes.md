@@ -5,7 +5,7 @@
 - Established GitHub repository: `Jessie2e/chaotically-enchanted`, production branch `main`.
 - Established client-review address: `https://chaotically-enchanted.vercel.app/`.
 - This is a public review deployment, not the final Porkbun-domain launch. Page-level `noindex, nofollow` remains in place; no DNS or Big Cartel configuration is changed.
-- The private Business Hub Sheet and Apps Script installation remain in the operator's Google account. The website gateway is closed until the Apps Script web-app access decision is approved and Vercel secrets are configured.
+- The private Business Hub Sheet and Apps Script installation remain in the operator's Google account. The approved Apps Script deployment is connected to the production Vercel gateway through private environment values. The Sheet remains private; Jazz has not been added as an editor.
 
 ## Local checks — December 4, 2026
 
@@ -13,7 +13,7 @@
 - Home and Shop All have route-specific canonical, Open Graph and Twitter metadata with absolute HTTPS URLs and descriptive image alt text. No social handle is invented.
 - `node scripts/build-site.cjs`, JavaScript syntax checks, `vercel.json` parse, and toolkit tests (21/21) passed. The public `dist/` directory excludes the invoice PDF, Apps Script, private server code, and credentials.
 - Local synthetic preview: 390, 768, and 1440 px layouts had no document overflow. Phone navigation advanced; the home carousel advanced; Shop All navigation, lip-gloss filtering, and the product gallery worked. The Shop All page showed 12 cards. All 12 linked Big Cartel product/category destinations returned HTTP 200 when checked read-only.
-- Vercel gateway adapter returned HTTP 503 without private configuration, keeping live forms closed. The connected Apps Script test previously saved fictional records, moderated a testimonial, rejected reservations and invalid input, and delivered three test messages; test records and code were removed.
+- Before gateway configuration, the Vercel adapter returned HTTP 503. The connected Apps Script test saved fictional records, moderated a testimonial, rejected reservations and invalid input, and delivered three test messages; test records and code were removed.
 
 ## Production verification
 
@@ -23,3 +23,10 @@
 - `/api/hub?action=events` returned the expected HTTP 503 while private backend variables are absent. The site displayed coming-soon form notices and did not send submissions.
 - Backend source, generated Apps Script, `.env.example`, and internal launch notes each returned HTTP 404 at the Vercel address; only the curated `dist/` files are served publicly.
 - `/robots.txt` returned 404, which leaves the page-level `noindex, nofollow` as the review-site indexing control. No sitemap is published for this review site. Recheck robots, sitemap, canonical URLs, metadata, and the social card at the final Porkbun domain before the public launch.
+
+## Connected gateway verification — December 4, 2026
+
+- The existing Vercel project redeployed successfully with production-only `HUB_SCRIPT_URL` and `HUB_SCRIPT_SECRET` secret values. No backend URL or credential was committed.
+- The live `/api/hub` events and testimonials routes returned successful empty projections. A fictional custom design submission through the live form displayed a saved receipt, appeared in the private Inquiries sheet, and recorded a sent notification. The corresponding message arrived in the operator's Gmail inbox.
+- The fictional Inquiries and Notifications rows were removed. The Apps Script `OWNER_EMAIL` property was changed to `Chaotically.enchantedLLC@gmail.com` for future inquiry and feedback notifications; delivery to Jazz's inbox was not independently tested. The Sheet's sharing status remains private to the operator.
+- The review site remains `noindex, nofollow`; final Porkbun domain, DNS, Big Cartel, and Embody Yoga were not changed.
