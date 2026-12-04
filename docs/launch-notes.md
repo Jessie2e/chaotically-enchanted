@@ -17,4 +17,9 @@
 
 ## Production verification
 
-Record the deployment commit, URL response, social card response and MIME, route metadata, crawler checks, and any social debugger limitation after Vercel finishes deploying. Repeat the final-domain and sitemap/robots checks when Porkbun is connected for the actual public launch.
+- Commit `f28445d` on `main` received a successful Vercel deployment status at the established project. The live home and `/shop.html` both returned HTTP 200 over HTTPS; live Shop All displayed 12 cards. The home and Shop All HTML contained the expected route-specific canonical, Open Graph, Twitter, and `noindex, nofollow` values.
+- The deployed social card returned HTTP 200 as `image/jpeg`, with the same 113,934-byte size as the verified local 1200 × 630 file. The page and image returned HTTP 200 to Meta, Twitter/X, and LinkedIn crawler user agents.
+- Meta Sharing Debugger fetched the home URL and displayed the branded image and expected title/description. It reported a missing `fb:app_id`; no verified Meta app ID is available, and the card rendered without one. Its partial-content scrape response was 206. Platform caches outside this successful Meta scrape remain unverified.
+- `/api/hub?action=events` returned the expected HTTP 503 while private backend variables are absent. The site displayed coming-soon form notices and did not send submissions.
+- Backend source, generated Apps Script, `.env.example`, and internal launch notes each returned HTTP 404 at the Vercel address; only the curated `dist/` files are served publicly.
+- `/robots.txt` returned 404, which leaves the page-level `noindex, nofollow` as the review-site indexing control. No sitemap is published for this review site. Recheck robots, sitemap, canonical URLs, metadata, and the social card at the final Porkbun domain before the public launch.
