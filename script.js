@@ -9,8 +9,8 @@ nav.addEventListener('scroll', () => {
 }, { passive: true });
 
 const filters = document.querySelectorAll('[data-filter]');
-const cards = document.querySelectorAll('.product-card');
 function filterCollection(category) {
+  const cards = document.querySelectorAll('.product-card');
   if (!cards.length) return;
   let count = 0;
   cards.forEach(card => {
@@ -22,6 +22,7 @@ function filterCollection(category) {
 }
 filters.forEach(button => button.addEventListener('click', () => filterCollection(button.dataset.filter)));
 
+function initializeProductGalleries() {
 document.querySelectorAll('.product-gallery').forEach(gallery => {
   const track = gallery.querySelector('.gallery-track');
   const slides = track.querySelectorAll('img');
@@ -39,9 +40,11 @@ document.querySelectorAll('.product-gallery').forEach(gallery => {
   });
   track.addEventListener('scroll', () => { status.textContent = `${index() + 1} / ${slides.length}`; }, { passive: true });
 });
+}
 
 const featured = document.querySelector('.featured-track');
-if (featured) {
+function initializeFeaturedCarousel() {
+if (featured && featured.children.length) {
   const slides = [...featured.children];
   const pause = document.querySelector('#featured-pause');
   const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -78,6 +81,145 @@ if (featured) {
   setInterval(() => {
     if (!stopped && !featured.matches(':hover') && !featured.contains(document.activeElement) && !document.hidden) goTo(current + 1);
   }, 4500);
+}
+}
+
+const storeUrl = 'https://chaoticallyenchanted.bigcartel.com/';
+const productFeedUrl = 'https://api.bigcartel.com/chaoticallyenchanted/products.json';
+const make = (tag, className, value) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value != null) node.textContent = value;
+  return node;
+};
+const productCategory = product => {
+  const slugs = (product.categories || []).map(category => category.permalink);
+  if (slugs.includes('press-on-nails')) return 'nails';
+  if (slugs.includes('beauty')) return 'beauty';
+  return 'accessories';
+};
+const productLink = product => /^\/product\/[a-z0-9-]+$/.test(product.url || '') ? new URL(product.url, storeUrl).href : null;
+const productImage = product => {
+  const url = product.images?.[0]?.secure_url;
+  return typeof url === 'string' && url.startsWith('https://assets.bigcartel.com/') ? url : null;
+};
+const money = amount => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+const availability = product => !Array.isArray(product.options) || !product.options.length || product.options.some(option => option.sold_out !== true);
+function renderProducts(products) {
+  const grid = document.querySelector('.product-grid');
+  if (grid) {
+    grid.replaceChildren();
+    products.forEach(product => {
+      const card = make('article', 'product-card');
+      card.dataset.category = productCategory(product);
+      const images = (product.images || []).map(image => image.secure_url).filter(url => typeof url === 'string' && url.startsWith('https://assets.bigcartel.com/'));
+      const photo = make('div', images.length > 1 ? 'product-gallery' : '');
+      if (images.length > 1) {
+        photo.setAttribute('role', 'region');
+        photo.setAttribute('aria-roledescription', 'carousel');
+        photo.setAttribute('aria-label', `${product.name} photos`);
+        const track = make('div', 'gallery-track');
+        track.tabIndex = 0;
+        track.setAttribute('aria-label', `Browse ${product.name} photos`);
+        images.forEach((url, index) => {
+          const image = make('img');
+          image.src = url;
+          image.alt = `${product.name} photo ${index + 1}`;
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          track.append(image);
+        });
+        const controls = make('div', 'gallery-controls');
+        const previous = make('button', '', '←');
+        previous.type = 'button';
+        previous.dataset.direction = '-1';
+        previous.setAttribute('aria-label', `Previous ${product.name} photo`);
+        const next = make('button', '', '→');
+        next.type = 'button';
+        next.dataset.direction = '1';
+        next.setAttribute('aria-label', `Next ${product.name} photo`);
+        const status = make('span', 'gallery-status', `1 / ${images.length}`);
+        status.setAttribute('aria-live', 'polite');
+        controls.append(previous, status, next);
+        photo.append(track, controls);
+      } else {
+        const image = make('img');
+        image.src = images[0];
+        image.alt = product.name;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        photo.append(image, make('span', '', product.categories?.[0]?.name || 'Collection'));
+      }
+      const details = make('div');
+      details.append(make('h3', '', product.name));
+      if (product.description) details.append(make('p', '', product.description.replace(/<[^>]*>/g, ' ').trim()));
+      const footer = make('div');
+      const variedPrices = product.options?.some(option => Number(option.price) !== Number(product.price));
+      footer.append(make('span', 'product-price', availability(product) ? `${variedPrices ? 'From ' : ''}${money(product.price)}` : 'Sold out'));
+      const link = make('a', '', 'View listing ↗');
+      link.href = productLink(product);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      footer.append(link);
+      details.append(footer);
+      card.append(photo, details);
+      grid.append(card);
+    });
+    filterCollection('all');
+    initializeProductGalleries();
+    document.querySelector('.shop-collection-note').textContent = 'Products, prices and availability come directly from our Big Cartel store. Select a piece to purchase there.';
+  }
+  if (featured) {
+    featured.replaceChildren();
+    const chosen = products.filter(product => availability(product) && productImage(product)).slice(0, 6);
+    chosen.forEach(product => {
+      const card = make('article', 'featured-card');
+      const image = make('img');
+      image.src = productImage(product);
+      image.alt = product.name;
+      image.loading = 'lazy';
+      const link = make('a', '', 'View listing ↗');
+      link.href = productLink(product);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      card.append(image, make('h3', '', product.name), link);
+      featured.append(card);
+    });
+    document.querySelector('.featured-section .collection-note').textContent = 'A glimpse of what’s in the official store right now.';
+    document.querySelector('.featured-controls').hidden = chosen.length === 0;
+    initializeFeaturedCarousel();
+  }
+}
+function showStoreFallback() {
+  const grid = document.querySelector('.product-grid');
+  if (grid) {
+    grid.replaceChildren();
+    const message = make('p', 'empty-state', 'The collection is available at our official store.');
+    const link = make('a', '', 'Browse the official store ↗');
+    link.href = storeUrl;
+    message.append(' ', link);
+    grid.append(message);
+    document.querySelector('#product-count').textContent = 'Visit our official store';
+    document.querySelector('.collection-controls').hidden = true;
+  }
+  if (featured) {
+    featured.replaceChildren();
+    const link = make('a', 'featured-store-fallback', 'Browse the official store ↗');
+    link.href = storeUrl;
+    featured.append(link);
+    document.querySelector('.featured-controls').hidden = true;
+  }
+}
+if (document.querySelector('.product-grid') || featured) {
+  fetch(productFeedUrl, { credentials: 'omit' })
+    .then(response => { if (!response.ok) throw new Error('Product feed unavailable'); return response.json(); })
+    .then(data => {
+      if (!Array.isArray(data)) throw new Error('Invalid product feed');
+      const products = data.filter(product => product.status === 'active' && !product.has_password_protection && productLink(product) && productImage(product) && Number.isFinite(Number(product.price)) && product.name);
+      if (!products.length) throw new Error('No public products');
+      renderProducts(products);
+    })
+    .catch(showStoreFallback);
 }
 
 const socialLinks = document.querySelector('#social-links');

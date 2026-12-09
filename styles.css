@@ -85,6 +85,7 @@ footer::before{inset:0 30% 0 25%;opacity:.65}
 .featured-card img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--cream);padding:12px}
 .featured-card h3{font-size:21px;padding:14px 16px 4px}
 .featured-card a{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--blue);display:inline-flex;align-items:center;min-height:44px;margin:0 16px;border-bottom:1px solid var(--blue)}
+.product-price{font-size:14px;color:var(--ink);white-space:nowrap}.featured-store-fallback{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);border-bottom:1px solid var(--blue)}
 .featured-controls{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px}
 .featured-controls button{border:1px solid var(--line);background:transparent;color:var(--ink);min-width:44px;min-height:44px;padding:6px 12px}
 .featured-controls button:hover{border-color:var(--blue)}
