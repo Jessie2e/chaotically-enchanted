@@ -30,3 +30,9 @@
 - The live `/api/hub` events and testimonials routes returned successful empty projections. A fictional custom design submission through the live form displayed a saved receipt, appeared in the private Inquiries sheet, and recorded a sent notification. The corresponding message arrived in the operator's Gmail inbox.
 - The fictional Inquiries and Notifications rows were removed. The Apps Script `OWNER_EMAIL` property was changed to `Chaotically.enchantedLLC@gmail.com` for future inquiry and feedback notifications; delivery to Jazz's inbox was not independently tested. The Sheet's sharing status remains private to the operator.
 - The review site remains `noindex, nofollow`; final Porkbun domain, DNS, Big Cartel, and Embody Yoga were not changed.
+
+## Editorial refinement — December 9, 2026
+
+- Preserved the approved storefront and its Big Cartel and Business Hub routes while refining the hero flourish, event cards, testimonials, and inquiry layout. The existing flower nail image is used in the inquiry section; event dates and times are formatted for visitors, and the review form is in a native disclosure.
+- The local synthetic preview showed no document-level horizontal overflow at desktop, tablet, phone, or narrow-phone widths. Checked navigation, the review disclosure and fields, general inquiry conditional fields, the event card, and the redesigned inquiry form. The local preview sends no Google writes or email.
+- The event and testimonial records used for review are test content. Remove or replace them with approved content before the final Porkbun-domain launch. The review deployment retains page-level `noindex, nofollow`; final-domain social and crawler checks remain for that launch.

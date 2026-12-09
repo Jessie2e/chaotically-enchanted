@@ -106,3 +106,121 @@ footer::before{inset:0 30% 0 25%;opacity:.65}
 #feedback .hub-form-shell{border-top:1px solid var(--line);padding-top:20px}
 #feedback .form-status{color:#625e58}
 @media(max-width:600px){.hub-form-shell .business-hub-form{grid-template-columns:1fr}.hub-form-shell{margin-top:18px}}
+
+/* Editorial refinements for the connected sections. Keep the original hero layout. */
+.hero::before{content:none}
+.hero-copy{position:relative;isolation:isolate;overflow:hidden}
+.hero-copy::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:min(94%,650px);height:clamp(220px,30vw,380px);left:4%;top:16%;
+  background:linear-gradient(125deg,#776f62,#3d3b38 46%,#92805f);
+  -webkit-mask:url("assets/Elegant-Matte-Black-Flourish.png") center / contain no-repeat;
+  mask:url("assets/Elegant-Matte-Black-Flourish.png") center / contain no-repeat;
+  opacity:.32;
+}
+
+#custom-design{padding-top:72px;padding-bottom:72px}
+.inquiry-layout{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(30px,5vw,82px);align-items:start}
+.inquiry-story .section-heading{margin-bottom:0}
+.inquiry-story .section-heading p{max-width:420px;line-height:1.8}
+.inquiry-photo{margin:32px 0 0;border:1px solid #5e5447;background:#292723;overflow:hidden}
+.inquiry-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;transition:transform .35s ease}
+.inquiry-photo:hover img{transform:scale(1.015)}
+#custom-design .hub-form-shell{max-width:none;width:100%;margin:0;padding:clamp(22px,3vw,38px);background:#f5f0e7;color:var(--ink);border:1px solid #ad986d;box-shadow:0 24px 55px #0003}
+#custom-design .business-hub-form{max-width:none;gap:18px 20px}
+#custom-design .business-hub-form label{display:grid;gap:7px;margin:0;color:#3d3932;font-size:12px;font-weight:600;letter-spacing:.45px}
+#custom-design .business-hub-form input,#custom-design .business-hub-form select,#custom-design .business-hub-form textarea{margin:0;border:1px solid #b9af9e;background:#fffdf9;padding:12px 14px;color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease}
+#custom-design .business-hub-form input:hover,#custom-design .business-hub-form select:hover,#custom-design .business-hub-form textarea:hover{border-color:#967b47}
+#custom-design .business-hub-form :is(input,select,textarea):focus-visible{outline:2px solid #9b793e;outline-offset:2px;box-shadow:0 0 0 4px #d5ad5833}
+#custom-design .business-hub-form textarea{min-height:116px}
+#custom-design .business-hub-form p{color:#635d54;line-height:1.6}
+#custom-design .business-hub-form button{font-weight:600}
+#custom-design .form-status{color:#5d574d}
+#custom-design .form-status a,#feedback .form-status a{text-decoration:underline;text-underline-offset:3px}
+.hub-form-shell .business-hub-form select{appearance:none;padding-right:48px!important;background-image:linear-gradient(45deg,transparent 50%,#6e5832 50%),linear-gradient(135deg,#6e5832 50%,transparent 50%)!important;background-position:calc(100% - 27px) 52%,calc(100% - 21px) 52%!important;background-size:6px 6px!important;background-repeat:no-repeat!important}
+
+#events{position:relative;isolation:isolate;overflow:hidden;max-width:none;background:#eae3d5;padding-top:74px;padding-bottom:78px}
+#events::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(66vw,800px);height:400px;right:-10%;top:-110px;background:#463e3355;-webkit-mask:url("assets/Elegant-Matte-Black-Flourish.png") center / contain no-repeat;mask:url("assets/Elegant-Matte-Black-Flourish.png") center / contain no-repeat;opacity:.17}
+#events>.section-heading,#events>.entry-grid{max-width:1240px;margin-left:auto;margin-right:auto}
+#events>.section-heading{max-width:1240px;border-bottom:1px solid #aa9368;padding-bottom:25px;margin-bottom:8px}
+#events>.section-heading>span{color:#785d29}
+#events>.section-heading p{max-width:640px}
+#events-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:42px;row-gap:0}
+#events-list:has(.event-card:only-child){grid-template-columns:minmax(0,1fr)}
+.event-card{display:grid;grid-template-columns:105px minmax(0,1fr);gap:24px;align-items:start;padding:26px 0;border-bottom:1px solid #c8bda7;min-width:0;transition:transform .2s ease,border-color .2s ease}
+.event-card:hover{transform:translateY(-2px);border-color:#856831}
+.event-date{display:grid;place-items:center;min-height:118px;padding:9px;background:var(--ink);color:var(--cream);text-align:center;border:1px solid #a88a4f}
+.event-date-label{display:grid;justify-items:center;line-height:1.1}
+.event-month,.event-year{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#d7b66f}
+.event-day{font:normal 43px/.98 Georgia,'Times New Roman',serif;margin:5px 0;color:#f5efe3}
+.event-content{padding-top:5px;min-width:0}
+.event-time{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#765921;font-weight:700}
+.event-content h3{font-size:clamp(23px,2.2vw,31px);margin:7px 0 8px}
+.event-venue{font-size:13px;font-weight:700;letter-spacing:.2px;color:#39342c}
+.event-description{font-size:13px;line-height:1.7;color:#5e584e;margin-top:9px}
+.event-content a{display:inline-flex;min-height:44px;align-items:center;margin-top:10px;border-bottom:1px solid #795e2d;color:#634b22;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+#events .empty-state{background:transparent;border:0;border-bottom:1px solid #c8bda7;padding:24px 0;color:#5e584e}
+
+#feedback{padding-top:70px;padding-bottom:72px;background:#191817;color:var(--cream)}
+#feedback>.section-heading{text-align:center;max-width:720px;margin:0 auto 34px}
+#feedback>.section-heading>span{color:#d7b66f}
+#feedback>.section-heading p{color:#d2cbc0}
+#feedback>.section-heading::after{content:"";display:block;width:96px;height:38px;margin:18px auto 0;background:url("assets/Elegant Gold Infinity Flourish.png") center / contain no-repeat;opacity:.82}
+#feedback>.entry-grid{max-width:1100px;margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#testimonials-list:has(.testimonial-card:only-child){grid-template-columns:minmax(0,740px);justify-content:center}
+.testimonial-card{min-width:0;margin:0;padding:clamp(28px,4vw,48px);background:#faf7f0;border:1px solid #cbbd9e;text-align:center;box-shadow:0 8px 30px #4e3c2010;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.testimonial-card:hover{transform:translateY(-3px);border-color:#a98b4c;box-shadow:0 16px 34px #4e3c2020}
+.testimonial-stars{display:block;color:#997128;font-size:22px;letter-spacing:5px;line-height:1.2;margin-bottom:20px}
+.testimonial-quote{max-width:670px;margin:auto;color:#302c26;font:italic clamp(18px,1.8vw,23px)/1.6 Georgia,'Times New Roman',serif;overflow-wrap:anywhere}
+.testimonial-name{display:block;margin-top:21px;color:#3c362e;font-style:normal;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+.testimonial-source{display:block;margin-top:5px;color:#6e6456;font-size:11px}
+#feedback .empty-state{grid-column:1/-1;text-align:center;background:transparent;border:0;color:#d2cbc0}
+.feedback-panel{max-width:840px;margin:34px auto 0;border-top:1px solid #796846;text-align:center}
+.feedback-panel summary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:20px;padding:10px 24px;background:var(--gold);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;list-style:none;transition:background .2s ease}
+.feedback-panel summary::-webkit-details-marker{display:none}
+.feedback-panel summary:hover{background:#e6c681}
+.feedback-panel summary:focus-visible{outline:3px solid #907239;outline-offset:4px}
+#feedback .feedback-panel .hub-form-shell{max-width:780px;margin:25px auto 0;padding:26px;background:#faf7f0;border:1px solid #cbbd9e;text-align:left}
+#feedback .business-hub-form label{font-size:12px;font-weight:600;color:#403b33;letter-spacing:.3px}
+#feedback .business-hub-form input,#feedback .business-hub-form select,#feedback .business-hub-form textarea{background:#fffdf9;border-color:#beb3a1;margin-top:6px}
+#feedback .business-hub-form :is(input,select,textarea):focus-visible{outline:2px solid #9b793e;outline-offset:2px}
+#feedback .business-hub-form input[type=checkbox]{accent-color:#84652f}
+#feedback .hub-form-shell .business-hub-form button{background:var(--gold);color:var(--ink)}
+
+@media(max-width:1000px){
+  .inquiry-layout{grid-template-columns:1fr;gap:25px}
+  .inquiry-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:24px;align-items:center}
+  .inquiry-photo{margin:0}
+  #custom-design .business-hub-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #events-list{column-gap:28px}
+  .event-card{grid-template-columns:88px minmax(0,1fr);gap:17px}
+  .event-date{min-height:105px}
+}
+@media(max-width:700px){
+  .hero-copy::before{width:100%;height:220px;left:0;top:7%;opacity:.27}
+  #custom-design,#events,#feedback{padding-top:42px;padding-bottom:45px}
+  .inquiry-layout{grid-template-columns:1fr;gap:20px}
+  .inquiry-story{grid-template-columns:1fr;gap:0}
+  .inquiry-photo{margin-top:21px}
+  .inquiry-photo img{aspect-ratio:16/10}
+  #custom-design .hub-form-shell{padding:22px 18px}
+  #custom-design .business-hub-form{grid-template-columns:1fr}
+  #events-list{grid-template-columns:1fr}
+  #events-list:has(.event-card:only-child){grid-template-columns:1fr}
+  #feedback>.entry-grid{grid-template-columns:1fr}
+  #feedback .feedback-panel .hub-form-shell{padding:20px 16px}
+}
+@media(max-width:480px){
+  .event-card{grid-template-columns:76px minmax(0,1fr);gap:15px;padding:20px 0}
+  .event-date{min-height:94px;padding:6px}
+  .event-day{font-size:36px}
+  .event-content h3{font-size:23px}
+  .testimonial-card{padding:27px 20px}
+}
+@media(prefers-reduced-motion:reduce){.inquiry-photo img,.event-card,.testimonial-card,.feedback-panel summary{transition:none!important;transform:none!important}}
+@media(min-width:601px) and (max-width:850px){
+  .site-header>div{grid-template-columns:1fr auto;row-gap:2px}
+  .site-header>div>div:first-of-type{grid-column:1;grid-row:1}
+  .site-header>div>div:last-child{grid-column:2;grid-row:1}
+  .site-header nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:24px;overflow:visible}
+}
