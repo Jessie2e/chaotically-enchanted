@@ -224,3 +224,6 @@ footer::before{inset:0 30% 0 25%;opacity:.65}
   .site-header>div>div:last-child{grid-column:2;grid-row:1}
   .site-header nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:24px;overflow:visible}
 }
+.social-links a.social-instagram{gap:11px;min-height:48px;margin-top:0;padding:10px 16px;background:#faf7f0;border:1px solid var(--line);color:var(--ink);font-size:12px;letter-spacing:.5px;transition:border-color .2s ease,background .2s ease}
+.social-links a.social-instagram:hover{border-color:#9b793e;background:#fffdf8;color:var(--ink)}
+.social-instagram svg{width:22px;height:22px;flex:none;fill:none;stroke:#8b682b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

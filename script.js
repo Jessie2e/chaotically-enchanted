@@ -87,7 +87,15 @@ if (socialLinks) {
   fetch(window.CE_SITE_CONFIG?.socialContentUrl || 'data/site-content.json').then(response => response.json()).then(content => {
     (Array.isArray(content.socialLinks) ? content.socialLinks : []).forEach(item => {
       const url = safeUrl(item.url); if (!url || !item.label) return;
-      const link = el('a', item.label + ' ↗'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; socialLinks.append(link);
+      const link = el('a', ''); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      if (item.icon === 'instagram') {
+        link.className = 'social-instagram';
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+        svg.innerHTML = '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>';
+        link.append(svg, el('span', item.label));
+      } else link.textContent = item.label + ' ↗';
+      socialLinks.append(link);
     });
     const posts = document.querySelector('#social-posts');
     (Array.isArray(content.socialPosts) ? content.socialPosts : []).filter(item => item.approved === true).forEach(item => {

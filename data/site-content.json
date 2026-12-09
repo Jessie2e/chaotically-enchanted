@@ -1,4 +1,6 @@
 {
-  "socialLinks": [],
+  "socialLinks": [
+    { "label": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/chaotically.enchanted/" }
+  ],
   "socialPosts": []
 }
